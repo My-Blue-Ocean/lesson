@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lessons & Categories (F5:G109)</title>
+  <title>Lessons &amp; Categories (F5:G109)</title>
   <style>
     :root {
       --bg-start: #040b1a;
@@ -14,6 +14,8 @@
       --border: rgba(125, 175, 255, 0.2);
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.16);
+      --link-color: #7dd3fc;
+      --link-hover: #bae6fd;
       --text: #e6f0ff;
       --text-muted: #9ab3d9;
       --badge-text: #bae6fd;
@@ -99,6 +101,12 @@
     .search-input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .count-badge {
@@ -209,6 +217,26 @@
       color: #f0f6ff;
     }
 
+    a.lesson-link {
+      color: var(--link-color);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(125, 211, 252, 0.45);
+      transition: color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    a.lesson-link:hover {
+      color: var(--link-hover);
+      border-bottom-color: var(--link-hover);
+    }
+
+    .ext-icon {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
     .category-pill {
       display: inline-block;
       padding: 0.25rem 0.7rem;
@@ -242,7 +270,7 @@
   <div class="container">
     <header>
       <h1>Lessons &amp; Categories</h1>
-      <p>Interactive directory from range <strong>F5:G109</strong></p>
+      <p>Interactive directory from range <strong>F5:G109</strong> with embedded lesson hyperlinks</p>
     </header>
 
     <section class="controls">
@@ -254,7 +282,10 @@
           placeholder="Search lessons or categories..."
           aria-label="Search lessons or categories"
         />
-        <span class="count-badge" id="countBadge">103 items</span>
+        <div class="badges">
+          <span class="count-badge" id="countBadge">103 items</span>
+          <span class="count-badge" id="linkBadge">42 linked</span>
+        </div>
       </div>
       <div class="filters" id="categoryFilters" aria-label="Filter by category"></div>
     </section>
@@ -279,415 +310,518 @@
     const rows = [
   {
     "lesson": "Zoom",
-    "category": "DFY Annual"
+    "category": "DFY Annual",
+    "url": "https://my-blue-ocean.github.io/zoom.guide/"
   },
   {
     "lesson": "Website",
-    "category": "DFY Annual"
+    "category": "DFY Annual",
+    "url": "https://my-blue-ocean.github.io/ai.website/"
   },
   {
     "lesson": "USB",
-    "category": "DFY Annual"
+    "category": "DFY Annual",
+    "url": ""
   },
   {
     "lesson": "Bible Study Method",
-    "category": "Bible Study"
+    "category": "Bible Study",
+    "url": "https://my-blue-ocean.github.io/bible-study-methods.guide/"
   },
   {
     "lesson": "BibleGateway",
-    "category": "Bible Study"
+    "category": "Bible Study",
+    "url": "https://my-blue-ocean.github.io/bible-gateway.guide/"
   },
   {
     "lesson": "Logos",
-    "category": "Bible Study"
+    "category": "Bible Study",
+    "url": "https://my-blue-ocean.github.io/logos.guide/"
   },
   {
     "lesson": "BibleHub",
-    "category": "Bible Study"
+    "category": "Bible Study",
+    "url": "https://my-blue-ocean.github.io/bible-hub.guide/"
   },
   {
     "lesson": "BLB",
-    "category": "Bible Study"
+    "category": "Bible Study",
+    "url": "https://my-blue-ocean.github.io/blue-letter-bible.guide/"
   },
   {
     "lesson": "AI Bible Study",
-    "category": "Bible Study"
+    "category": "Bible Study",
+    "url": "https://my-blue-ocean.github.io/ai-bible-study.guide/"
   },
   {
     "lesson": "GotQuestions",
-    "category": "Bible Study"
+    "category": "Bible Study",
+    "url": "https://my-blue-ocean.github.io/gotquestions.guide/"
   },
   {
     "lesson": "Free Education",
-    "category": "Education"
+    "category": "Education",
+    "url": "https://my-blue-ocean.github.io/free-education.guide/"
   },
   {
     "lesson": "Free AI",
-    "category": "Education"
+    "category": "Education",
+    "url": "https://my-blue-ocean.github.io/free-ai-learning.guide/"
   },
   {
     "lesson": "Algebra",
-    "category": "Education"
+    "category": "Education",
+    "url": ""
   },
   {
     "lesson": "College Algebra",
-    "category": "Education"
+    "category": "Education",
+    "url": ""
   },
   {
     "lesson": "Google Scholar",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/google-scholar.guide/"
   },
   {
     "lesson": "Google Drive",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/google-drive.guide/"
   },
   {
     "lesson": "Gmail",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/gmail.guide/"
   },
   {
     "lesson": "Google Classroom",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/google-classroom.guide/"
   },
   {
     "lesson": "Google Maps",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "Google Doc",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/google-docs.guide/"
   },
   {
     "lesson": "Google Sheet",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/google-sheets.guide/"
   },
   {
     "lesson": "Google Calendar",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "Google Site",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/google-sites.guide/"
   },
   {
     "lesson": "Bitly",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/bitly.guide/"
   },
   {
     "lesson": "Generate PDF, DOCX, TXT, Markdown, HTML",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "LibreOffice",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "GHL",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "WhatsApp",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "Telegram",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "Upwork",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "Craigslist",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/craigslist.guide/"
   },
   {
     "lesson": "FB Marketplace",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/facebook-marketplace.guide/"
   },
   {
     "lesson": "Facebook",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/facebook.guide/"
   },
   {
     "lesson": "Instagram",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "TikTok",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "FB Group",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/facebook-groups.guide/"
   },
   {
     "lesson": "YouTube",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "About Me",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/about-me.guide/"
   },
   {
     "lesson": "Link Tree",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": "https://my-blue-ocean.github.io/linktree.guide/"
   },
   {
     "lesson": "LinkedIn",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "X",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "Pinterest",
-    "category": "Productivity"
+    "category": "Productivity",
+    "url": ""
   },
   {
     "lesson": "Credit Repair",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "Buy or Lease a Car Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "Stock or Mortgage Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "Buy or Rent a House Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "Cash Flow Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": "https://my-blue-ocean.github.io/cash-flow.guide/"
   },
   {
     "lesson": "Budget Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": "https://my-blue-ocean.github.io/budget.guide/"
   },
   {
     "lesson": "HELOC Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": "https://my-blue-ocean.github.io/heloc.guide/"
   },
   {
     "lesson": "Debt Payoff Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": "https://my-blue-ocean.github.io/debt-payoff-options.guide/"
   },
   {
     "lesson": "Velocity Banking Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "Infinite Banking Concept Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "QuickBook",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "Debt Snowball Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "Debt Avalance Sheet",
-    "category": "Spreadsheet"
+    "category": "Spreadsheet",
+    "url": ""
   },
   {
     "lesson": "HTMLMD",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/html-markdown.guide/"
   },
   {
     "lesson": "Gemini",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/gemini.guide/"
   },
   {
     "lesson": "Claude",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/claude.guide/"
   },
   {
     "lesson": "ChatGPT",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/chatgpt.guide/"
   },
   {
     "lesson": "AI Prompt",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/prompt.guide/"
   },
   {
     "lesson": "AntiGravity",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/antigravity.guide/"
   },
   {
     "lesson": "GitHub",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/github.guide/"
   },
   {
     "lesson": "Github Pages",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/github.pages/"
   },
   {
     "lesson": "Manus",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/manus.guide/"
   },
   {
     "lesson": "Perplexity",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/perplexity.guide/"
   },
   {
     "lesson": "NotebookLM",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/notebooklm.guide/"
   },
   {
     "lesson": "AI Research",
-    "category": "AI"
+    "category": "AI",
+    "url": "https://my-blue-ocean.github.io/ai-research.guide/"
   },
   {
     "lesson": "Vibe Marketing",
-    "category": "AI"
+    "category": "AI",
+    "url": ""
   },
   {
     "lesson": "Vibe Coding",
-    "category": "AI"
+    "category": "AI",
+    "url": ""
   },
   {
     "lesson": "Image Creation",
-    "category": "AI"
+    "category": "AI",
+    "url": ""
   },
   {
     "lesson": "Video Creation",
-    "category": "AI"
+    "category": "AI",
+    "url": ""
   },
   {
     "lesson": "Email Hosting",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Supabase",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "GUI Mac App",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "JS",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Python",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "SaaS Web App",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Web App",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "HTML",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "CSS",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Stripe",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "AWS Cloud",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Google Cloud",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Azure Cloud",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Vercel",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Web Hosting",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "WordPress",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Domain",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "Google AI Studio",
-    "category": "Programming"
+    "category": "Programming",
+    "url": ""
   },
   {
     "lesson": "VPS",
-    "category": "Networking"
+    "category": "Networking",
+    "url": ""
   },
   {
     "lesson": "IT Networking",
-    "category": "Networking"
+    "category": "Networking",
+    "url": ""
   },
   {
     "lesson": "IT Mac OS",
-    "category": "Networking"
+    "category": "Networking",
+    "url": ""
   },
   {
     "lesson": "IT Windows OS",
-    "category": "Networking"
+    "category": "Networking",
+    "url": ""
   },
   {
     "lesson": "IT Windows Server",
-    "category": "Networking"
+    "category": "Networking",
+    "url": ""
   },
   {
     "lesson": "RE",
-    "category": "$"
+    "category": "$",
+    "url": ""
   },
   {
     "lesson": "Stock",
-    "category": "$"
+    "category": "$",
+    "url": ""
   },
   {
     "lesson": "Car",
-    "category": "$"
+    "category": "$",
+    "url": ""
   },
   {
     "lesson": "GHL-Home-Service",
-    "category": "$"
+    "category": "$",
+    "url": ""
   },
   {
     "lesson": "Growbotik",
-    "category": "$"
+    "category": "$",
+    "url": ""
   },
   {
     "lesson": "Affiliate Marketing",
-    "category": "$"
+    "category": "$",
+    "url": ""
   },
   {
     "lesson": "HR Placement",
-    "category": "$"
+    "category": "$",
+    "url": ""
   },
   {
     "lesson": "Grant",
-    "category": "$"
+    "category": "$",
+    "url": "https://my-blue-ocean.github.io/assistance-programs.guide/"
   },
   {
     "lesson": "StartUp",
-    "category": "$"
+    "category": "$",
+    "url": ""
   }
 ];
 
@@ -698,6 +832,7 @@
 
     const searchInput = document.getElementById("searchInput");
     const countBadge = document.getElementById("countBadge");
+    const linkBadge = document.getElementById("linkBadge");
     const categoryFilters = document.getElementById("categoryFilters");
     const tableBody = document.getElementById("tableBody");
     const emptyState = document.getElementById("emptyState");
@@ -734,7 +869,8 @@
         const matchesSearch =
           !q ||
           item.lesson.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q);
+          item.category.toLowerCase().includes(q) ||
+          (item.url && item.url.toLowerCase().includes(q));
         return matchesCat && matchesSearch;
       });
 
@@ -745,7 +881,9 @@
         });
       }
 
+      const linkedVisible = filtered.filter((i) => Boolean(i.url)).length;
       countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+      linkBadge.textContent = `${linkedVisible} linked`;
 
       if (filtered.length === 0) {
         tableBody.innerHTML = "";
@@ -755,13 +893,16 @@
 
       emptyState.style.display = "none";
       tableBody.innerHTML = filtered
-        .map(
-          (item) => `
+        .map((item) => {
+          const lessonHtml = item.url
+            ? `<a class="lesson-link" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.lesson)} <span class="ext-icon" aria-hidden="true">&#8599;</span></a>`
+            : escapeHtml(item.lesson);
+          return `
           <tr>
-            <td class="lesson-cell">${escapeHtml(item.lesson)}</td>
+            <td class="lesson-cell">${lessonHtml}</td>
             <td><span class="category-pill">${escapeHtml(item.category)}</span></td>
-          </tr>`
-        )
+          </tr>`;
+        })
         .join("");
     }
 
@@ -772,6 +913,10 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
     }
 
     searchInput.addEventListener("input", (e) => {
