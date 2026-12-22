@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lessons &amp; Categories (F5:G109)</title>
+  <title>@Perry — Lesson Library</title>
   <style>
     :root {
-      --bg-start: #040b1a;
+      --bg-deep: #040d21;
       --bg-mid: #0a1b3d;
-      --bg-end: #102a5c;
-      --surface: rgba(15, 32, 68, 0.72);
-      --surface-hover: rgba(28, 56, 112, 0.65);
-      --border: rgba(125, 175, 255, 0.2);
+      --bg-ocean: #0f2f63;
+      --surface: rgba(11, 28, 61, 0.72);
+      --surface-strong: rgba(13, 33, 72, 0.9);
+      --surface-hover: rgba(56, 189, 248, 0.08);
+      --border: rgba(125, 179, 255, 0.18);
+      --border-strong: rgba(125, 179, 255, 0.34);
+      --text: #eef4ff;
+      --text-soft: #adc2e6;
+      --text-muted: #7893bf;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --link-color: #7dd3fc;
-      --link-hover: #bae6fd;
-      --text: #e6f0ff;
-      --text-muted: #9ab3d9;
-      --badge-text: #bae6fd;
+      --accent-2: #60a5fa;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --success: #34d399;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 24px 60px rgba(2, 8, 23, 0.55);
     }
 
     * {
@@ -27,918 +32,982 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      color: var(--text);
-      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
-      background-attachment: fixed;
       min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(37, 99, 235, 0.36), transparent 60%),
+        radial-gradient(760px 460px at 88% 4%, rgba(14, 165, 233, 0.24), transparent 58%),
+        radial-gradient(700px 500px at 50% 100%, rgba(29, 78, 216, 0.22), transparent 62%),
+        linear-gradient(145deg, var(--bg-deep) 0%, var(--bg-mid) 46%, var(--bg-ocean) 82%, #071633 100%);
+      background-attachment: fixed;
       line-height: 1.5;
-      padding: 2rem 1rem 3rem;
+      padding: 28px 18px 56px;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 1.75rem;
+    /* Header */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(15, 41, 88, 0.85), rgba(8, 21, 49, 0.88));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-bottom: 22px;
     }
 
-    header h1 {
-      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(56, 189, 248, 0.12), transparent 36%, transparent 72%, rgba(96, 165, 250, 0.08));
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
       font-weight: 700;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #e0f2fe, #7dd3fc, #38bdf8);
+      background: linear-gradient(90deg, #ffffff 0%, #c7dfff 55%, #7dd3fc 100%);
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.4rem;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
     }
 
-    header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .subtitle {
+      color: var(--text-soft);
+      font-size: 14.5px;
+      max-width: 600px;
     }
 
-    .controls {
-      background: var(--surface);
+    .range-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #dbeafe;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      border-radius: 10px;
+      padding: 8px 13px;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-card {
+      background: rgba(6, 17, 40, 0.56);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1rem 1.25rem;
-      backdrop-filter: blur(12px);
-      margin-bottom: 1.25rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      padding: 14px 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .search-row {
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #f8fbff;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-value.accent {
+      color: var(--accent);
+    }
+
+    .stat-value.success {
+      color: var(--success);
+    }
+
+    /* Controls */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      margin-bottom: 20px;
+    }
+
+    .controls-row {
       display: flex;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 0.75rem;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
     }
 
     .search-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 0.65rem 1rem;
-      border-radius: 10px;
+      width: 100%;
+      background: rgba(5, 14, 34, 0.72);
       border: 1px solid var(--border);
-      background: rgba(6, 15, 34, 0.75);
+      border-radius: var(--radius-sm);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 14px;
+      padding: 11px 14px 11px 42px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .search-input::placeholder {
-      color: #6e88b0;
+      color: var(--text-muted);
     }
 
     .search-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
-    .badges {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+    .segmented {
+      display: inline-flex;
+      background: rgba(5, 14, 34, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
     }
 
-    .count-badge {
-      font-size: 0.85rem;
-      color: var(--badge-text);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
       white-space: nowrap;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+    .seg-btn:hover {
+      color: #ffffff;
     }
 
-    .filter-btn {
-      background: rgba(6, 15, 34, 0.55);
-      color: var(--text-muted);
+    .seg-btn.active {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
+    }
+
+    .reset-btn {
       border: 1px solid var(--border);
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .filter-btn:hover {
-      color: var(--text);
-      border-color: rgba(56, 189, 248, 0.5);
+    .reset-btn:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--border-strong);
+      color: #ffffff;
     }
 
-    .filter-btn.active {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: rgba(6, 18, 42, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
       color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(14, 165, 233, 0.9));
+      border-color: rgba(125, 211, 252, 0.65);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+    }
+
+    .chip .count {
+      font-size: 11px;
+      opacity: 0.8;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
     }
 
     .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+      overflow-x: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
+      min-width: 560px;
     }
 
     thead {
-      background: linear-gradient(90deg, rgba(14, 42, 92, 0.95), rgba(23, 62, 128, 0.95));
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(16, 44, 94, 0.95), rgba(11, 31, 69, 0.95));
+      border-bottom: 1px solid var(--border-strong);
     }
 
     th {
-      padding: 0.95rem 1.25rem;
-      font-size: 0.9rem;
+      text-align: left;
+      font-size: 12px;
       font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #bae6fd;
-      cursor: pointer;
+      color: #b9d4ff;
+      padding: 15px 20px;
       user-select: none;
-      transition: background 0.15s;
     }
 
-    th:hover {
-      background: rgba(56, 189, 248, 0.12);
+    th.sortable {
+      cursor: pointer;
+      transition: color 0.15s ease;
     }
 
-    th .sort-icon {
-      font-size: 0.75rem;
-      margin-left: 0.35rem;
-      opacity: 0.7;
+    th.sortable:hover {
+      color: #ffffff;
+    }
+
+    .th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sort-indicator {
+      font-size: 11px;
+      opacity: 0.55;
+      transition: opacity 0.15s ease;
+    }
+
+    th.sorted .sort-indicator {
+      opacity: 1;
+      color: var(--accent);
     }
 
     tbody tr {
-      border-bottom: 1px solid rgba(125, 175, 255, 0.1);
+      border-bottom: 1px solid rgba(125, 179, 255, 0.1);
       transition: background 0.15s ease;
     }
 
-    tbody tr:last-child {
-      border-bottom: none;
-    }
-
     tbody tr:nth-child(even) {
-      background: rgba(8, 20, 46, 0.35);
+      background: rgba(6, 17, 40, 0.25);
     }
 
     tbody tr:hover {
       background: var(--surface-hover);
     }
 
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
     td {
-      padding: 0.8rem 1.25rem;
-      font-size: 0.95rem;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      vertical-align: middle;
     }
 
-    td.lesson-cell {
-      font-weight: 500;
-      color: #f0f6ff;
+    .col-lesson {
+      width: 68%;
     }
 
-    a.lesson-link {
-      color: var(--link-color);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(125, 211, 252, 0.45);
-      transition: color 0.15s ease, border-color 0.15s ease;
+    .col-category {
+      width: 32%;
+    }
+
+    .lesson-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-    }
-
-    a.lesson-link:hover {
-      color: var(--link-hover);
-      border-bottom-color: var(--link-hover);
-    }
-
-    .ext-icon {
-      font-size: 0.78rem;
-      opacity: 0.8;
-    }
-
-    .category-pill {
-      display: inline-block;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      gap: 9px;
+      color: #7dd3fc;
+      text-decoration: none;
       font-weight: 500;
-      background: var(--accent-soft);
-      color: var(--badge-text);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: color 0.16s ease, transform 0.16s ease;
+    }
+
+    .lesson-link:hover {
+      color: #e0f2fe;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .lesson-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.72;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .lesson-link:hover svg {
+      transform: translate(2px, -2px);
+      opacity: 1;
+    }
+
+    .lesson-plain {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #dbeafe;
+      font-weight: 450;
+    }
+
+    .no-link-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .cat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Category palette */
+    .cat-dfy-annual {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+    .cat-bible-study {
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.16);
+      border-color: rgba(139, 92, 246, 0.34);
+    }
+    .cat-education {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+    .cat-productivity {
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.15);
+      border-color: rgba(14, 165, 233, 0.34);
+    }
+    .cat-spreadsheet {
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.32);
+    }
+    .cat-ai {
+      color: #f9a8d4;
+      background: rgba(236, 72, 153, 0.14);
+      border-color: rgba(236, 72, 153, 0.32);
+    }
+    .cat-programming {
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.36);
+    }
+    .cat-networking {
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.15);
+      border-color: rgba(6, 182, 212, 0.32);
+    }
+    .cat-money {
+      color: #bef264;
+      background: rgba(132, 204, 22, 0.14);
+      border-color: rgba(132, 204, 22, 0.32);
     }
 
     .empty-state {
       text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      padding: 56px 24px;
+      color: var(--text-soft);
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 1.25rem 0.75rem 2rem;
+    .empty-state strong {
+      display: block;
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: rgba(5, 14, 34, 0.55);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 24px 20px;
       }
-      th, td {
-        padding: 0.7rem 0.85rem;
-        font-size: 0.88rem;
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      td, th {
+        padding: 12px 14px;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Lessons &amp; Categories</h1>
-      <p>Interactive directory from range <strong>F5:G109</strong> with embedded lesson hyperlinks</p>
-    </header>
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> @Perry Curriculum</div>
+          <h1>Lesson &amp; Category Directory</h1>
+          <p class="subtitle">Browse, search, filter, and sort every lesson from the @Perry sheet. Lessons with published guides open directly in a new tab.</p>
+        </div>
+        <div class="range-badge">TAB "@Perry" &middot; F5:G109</div>
+      </div>
 
-    <section class="controls">
-      <div class="search-row">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search lessons or categories..."
-          aria-label="Search lessons or categories"
-        />
-        <div class="badges">
-          <span class="count-badge" id="countBadge">103 items</span>
-          <span class="count-badge" id="linkBadge">42 linked</span>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Lessons</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Categories</div>
+          <div class="stat-value accent" id="stat-categories">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">With Hyperlink</div>
+          <div class="stat-value success" id="stat-linked">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">No Link Yet</div>
+          <div class="stat-value" id="stat-unlinked">0</div>
         </div>
       </div>
-      <div class="filters" id="categoryFilters" aria-label="Filter by category"></div>
+    </header>
+
+    <section class="panel" aria-label="Filter controls">
+      <div class="controls-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search lesson or category..."
+            aria-label="Search lesson or category"
+          />
+        </div>
+
+        <div class="segmented" role="group" aria-label="Filter by link status">
+          <button type="button" class="seg-btn active" data-link-filter="all">All</button>
+          <button type="button" class="seg-btn" data-link-filter="linked">With Link</button>
+          <button type="button" class="seg-btn" data-link-filter="unlinked">No Link</button>
+        </div>
+
+        <button type="button" class="reset-btn" id="reset-btn">Reset</button>
+      </div>
+
+      <div class="chips" id="category-chips" aria-label="Category filters"></div>
     </section>
 
-    <main class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-sort="lesson">Lesson <span class="sort-icon" id="sort-lesson">&#9650;&#9660;</span></th>
-            <th data-sort="category">Category <span class="sort-icon" id="sort-category">&#9650;&#9660;</span></th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-      <div id="emptyState" class="empty-state" style="display: none;">
-        No matching lessons found.
+    <main class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable col-lesson" data-sort="lesson" aria-sort="none">
+                <span class="th-inner">Lesson <span class="sort-indicator">&#8597;</span></span>
+              </th>
+              <th class="sortable col-category" data-sort="category" aria-sort="none">
+                <span class="th-inner">Category <span class="sort-indicator">&#8597;</span></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="results-summary">Showing 0 of 0 lessons</span>
+        <span>Click a column header to sort</span>
       </div>
     </main>
   </div>
 
   <script>
-    const rows = [
-  {
-    "lesson": "Zoom",
-    "category": "DFY Annual",
-    "url": "https://my-blue-ocean.github.io/zoom.guide/"
-  },
-  {
-    "lesson": "Website",
-    "category": "DFY Annual",
-    "url": "https://my-blue-ocean.github.io/ai.website/"
-  },
-  {
-    "lesson": "USB",
-    "category": "DFY Annual",
-    "url": ""
-  },
-  {
-    "lesson": "Bible Study Method",
-    "category": "Bible Study",
-    "url": "https://my-blue-ocean.github.io/bible-study-methods.guide/"
-  },
-  {
-    "lesson": "BibleGateway",
-    "category": "Bible Study",
-    "url": "https://my-blue-ocean.github.io/bible-gateway.guide/"
-  },
-  {
-    "lesson": "Logos",
-    "category": "Bible Study",
-    "url": "https://my-blue-ocean.github.io/logos.guide/"
-  },
-  {
-    "lesson": "BibleHub",
-    "category": "Bible Study",
-    "url": "https://my-blue-ocean.github.io/bible-hub.guide/"
-  },
-  {
-    "lesson": "BLB",
-    "category": "Bible Study",
-    "url": "https://my-blue-ocean.github.io/blue-letter-bible.guide/"
-  },
-  {
-    "lesson": "AI Bible Study",
-    "category": "Bible Study",
-    "url": "https://my-blue-ocean.github.io/ai-bible-study.guide/"
-  },
-  {
-    "lesson": "GotQuestions",
-    "category": "Bible Study",
-    "url": "https://my-blue-ocean.github.io/gotquestions.guide/"
-  },
-  {
-    "lesson": "Free Education",
-    "category": "Education",
-    "url": "https://my-blue-ocean.github.io/free-education.guide/"
-  },
-  {
-    "lesson": "Free AI",
-    "category": "Education",
-    "url": "https://my-blue-ocean.github.io/free-ai-learning.guide/"
-  },
-  {
-    "lesson": "Algebra",
-    "category": "Education",
-    "url": ""
-  },
-  {
-    "lesson": "College Algebra",
-    "category": "Education",
-    "url": ""
-  },
-  {
-    "lesson": "Google Scholar",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/google-scholar.guide/"
-  },
-  {
-    "lesson": "Google Drive",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/google-drive.guide/"
-  },
-  {
-    "lesson": "Gmail",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/gmail.guide/"
-  },
-  {
-    "lesson": "Google Classroom",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/google-classroom.guide/"
-  },
-  {
-    "lesson": "Google Maps",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "Google Doc",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/google-docs.guide/"
-  },
-  {
-    "lesson": "Google Sheet",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/google-sheets.guide/"
-  },
-  {
-    "lesson": "Google Calendar",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "Google Site",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/google-sites.guide/"
-  },
-  {
-    "lesson": "Bitly",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/bitly.guide/"
-  },
-  {
-    "lesson": "Generate PDF, DOCX, TXT, Markdown, HTML",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "LibreOffice",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "GHL",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "WhatsApp",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "Telegram",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "Upwork",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "Craigslist",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/craigslist.guide/"
-  },
-  {
-    "lesson": "FB Marketplace",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/facebook-marketplace.guide/"
-  },
-  {
-    "lesson": "Facebook",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/facebook.guide/"
-  },
-  {
-    "lesson": "Instagram",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "TikTok",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "FB Group",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/facebook-groups.guide/"
-  },
-  {
-    "lesson": "YouTube",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "About Me",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/about-me.guide/"
-  },
-  {
-    "lesson": "Link Tree",
-    "category": "Productivity",
-    "url": "https://my-blue-ocean.github.io/linktree.guide/"
-  },
-  {
-    "lesson": "LinkedIn",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "X",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "Pinterest",
-    "category": "Productivity",
-    "url": ""
-  },
-  {
-    "lesson": "Credit Repair",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "Buy or Lease a Car Sheet",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "Stock or Mortgage Sheet",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "Buy or Rent a House Sheet",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "Cash Flow Sheet",
-    "category": "Spreadsheet",
-    "url": "https://my-blue-ocean.github.io/cash-flow.guide/"
-  },
-  {
-    "lesson": "Budget Sheet",
-    "category": "Spreadsheet",
-    "url": "https://my-blue-ocean.github.io/budget.guide/"
-  },
-  {
-    "lesson": "HELOC Sheet",
-    "category": "Spreadsheet",
-    "url": "https://my-blue-ocean.github.io/heloc.guide/"
-  },
-  {
-    "lesson": "Debt Payoff Sheet",
-    "category": "Spreadsheet",
-    "url": "https://my-blue-ocean.github.io/debt-payoff-options.guide/"
-  },
-  {
-    "lesson": "Velocity Banking Sheet",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "Infinite Banking Concept Sheet",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "QuickBook",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "Debt Snowball Sheet",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "Debt Avalance Sheet",
-    "category": "Spreadsheet",
-    "url": ""
-  },
-  {
-    "lesson": "HTMLMD",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/html-markdown.guide/"
-  },
-  {
-    "lesson": "Gemini",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/gemini.guide/"
-  },
-  {
-    "lesson": "Claude",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/claude.guide/"
-  },
-  {
-    "lesson": "ChatGPT",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/chatgpt.guide/"
-  },
-  {
-    "lesson": "AI Prompt",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/prompt.guide/"
-  },
-  {
-    "lesson": "AntiGravity",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/antigravity.guide/"
-  },
-  {
-    "lesson": "GitHub",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/github.guide/"
-  },
-  {
-    "lesson": "Github Pages",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/github.pages/"
-  },
-  {
-    "lesson": "Manus",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/manus.guide/"
-  },
-  {
-    "lesson": "Perplexity",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/perplexity.guide/"
-  },
-  {
-    "lesson": "NotebookLM",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/notebooklm.guide/"
-  },
-  {
-    "lesson": "AI Research",
-    "category": "AI",
-    "url": "https://my-blue-ocean.github.io/ai-research.guide/"
-  },
-  {
-    "lesson": "Vibe Marketing",
-    "category": "AI",
-    "url": ""
-  },
-  {
-    "lesson": "Vibe Coding",
-    "category": "AI",
-    "url": ""
-  },
-  {
-    "lesson": "Image Creation",
-    "category": "AI",
-    "url": ""
-  },
-  {
-    "lesson": "Video Creation",
-    "category": "AI",
-    "url": ""
-  },
-  {
-    "lesson": "Email Hosting",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Supabase",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "GUI Mac App",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "JS",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Python",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "SaaS Web App",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Web App",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "HTML",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "CSS",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Stripe",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "AWS Cloud",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Google Cloud",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Azure Cloud",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Vercel",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Web Hosting",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "WordPress",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Domain",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "Google AI Studio",
-    "category": "Programming",
-    "url": ""
-  },
-  {
-    "lesson": "VPS",
-    "category": "Networking",
-    "url": ""
-  },
-  {
-    "lesson": "IT Networking",
-    "category": "Networking",
-    "url": ""
-  },
-  {
-    "lesson": "IT Mac OS",
-    "category": "Networking",
-    "url": ""
-  },
-  {
-    "lesson": "IT Windows OS",
-    "category": "Networking",
-    "url": ""
-  },
-  {
-    "lesson": "IT Windows Server",
-    "category": "Networking",
-    "url": ""
-  },
-  {
-    "lesson": "RE",
-    "category": "$",
-    "url": ""
-  },
-  {
-    "lesson": "Stock",
-    "category": "$",
-    "url": ""
-  },
-  {
-    "lesson": "Car",
-    "category": "$",
-    "url": ""
-  },
-  {
-    "lesson": "GHL-Home-Service",
-    "category": "$",
-    "url": ""
-  },
-  {
-    "lesson": "Growbotik",
-    "category": "$",
-    "url": ""
-  },
-  {
-    "lesson": "Affiliate Marketing",
-    "category": "$",
-    "url": ""
-  },
-  {
-    "lesson": "HR Placement",
-    "category": "$",
-    "url": ""
-  },
-  {
-    "lesson": "Grant",
-    "category": "$",
-    "url": "https://my-blue-ocean.github.io/assistance-programs.guide/"
-  },
-  {
-    "lesson": "StartUp",
-    "category": "$",
-    "url": ""
-  }
-];
+    const lessons = [
+      { lesson: "Zoom", category: "DFY Annual", url: "https://my-blue-ocean.github.io/zoom.guide/" },
+      { lesson: "Website", category: "DFY Annual", url: "https://my-blue-ocean.github.io/ai.website/" },
+      { lesson: "USB", category: "DFY Annual", url: null },
+      { lesson: "Bible Study Method", category: "Bible Study", url: "https://my-blue-ocean.github.io/bible-study-methods.guide/" },
+      { lesson: "BibleGateway", category: "Bible Study", url: "https://my-blue-ocean.github.io/bible-gateway.guide/" },
+      { lesson: "Logos", category: "Bible Study", url: "https://my-blue-ocean.github.io/logos.guide/" },
+      { lesson: "BibleHub", category: "Bible Study", url: "https://my-blue-ocean.github.io/bible-hub.guide/" },
+      { lesson: "BLB", category: "Bible Study", url: "https://my-blue-ocean.github.io/blue-letter-bible.guide/" },
+      { lesson: "AI Bible Study", category: "Bible Study", url: "https://my-blue-ocean.github.io/ai-bible-study.guide/" },
+      { lesson: "GotQuestions", category: "Bible Study", url: "https://my-blue-ocean.github.io/gotquestions.guide/" },
+      { lesson: "Free Education", category: "Education", url: "https://my-blue-ocean.github.io/free-education.guide/" },
+      { lesson: "Free AI", category: "Education", url: "https://my-blue-ocean.github.io/free-ai-learning.guide/" },
+      { lesson: "Algebra", category: "Education", url: null },
+      { lesson: "College Algebra", category: "Education", url: null },
+      { lesson: "Google Scholar", category: "Productivity", url: "https://my-blue-ocean.github.io/google-scholar.guide/" },
+      { lesson: "Google Drive", category: "Productivity", url: "https://my-blue-ocean.github.io/google-drive.guide/" },
+      { lesson: "Gmail", category: "Productivity", url: "https://my-blue-ocean.github.io/gmail.guide/" },
+      { lesson: "Google Classroom", category: "Productivity", url: "https://my-blue-ocean.github.io/google-classroom.guide/" },
+      { lesson: "Google Maps", category: "Productivity", url: null },
+      { lesson: "Google Doc", category: "Productivity", url: "https://my-blue-ocean.github.io/google-docs.guide/" },
+      { lesson: "Google Sheet", category: "Productivity", url: "https://my-blue-ocean.github.io/google-sheets.guide/" },
+      { lesson: "Google Calendar", category: "Productivity", url: null },
+      { lesson: "Google Site", category: "Productivity", url: "https://my-blue-ocean.github.io/google-sites.guide/" },
+      { lesson: "Bitly", category: "Productivity", url: "https://my-blue-ocean.github.io/bitly.guide/" },
+      { lesson: "Generate PDF, DOCX, TXT, Markdown, HTML", category: "Productivity", url: null },
+      { lesson: "LibreOffice", category: "Productivity", url: null },
+      { lesson: "GHL", category: "Productivity", url: null },
+      { lesson: "WhatsApp", category: "Productivity", url: null },
+      { lesson: "Telegram", category: "Productivity", url: null },
+      { lesson: "Upwork", category: "Productivity", url: null },
+      { lesson: "Craigslist", category: "Productivity", url: "https://my-blue-ocean.github.io/craigslist.guide/" },
+      { lesson: "FB Marketplace", category: "Productivity", url: "https://my-blue-ocean.github.io/facebook-marketplace.guide/" },
+      { lesson: "Facebook", category: "Productivity", url: "https://my-blue-ocean.github.io/facebook.guide/" },
+      { lesson: "Instagram", category: "Productivity", url: null },
+      { lesson: "TikTok", category: "Productivity", url: null },
+      { lesson: "FB Group", category: "Productivity", url: "https://my-blue-ocean.github.io/facebook-groups.guide/" },
+      { lesson: "YouTube", category: "Productivity", url: null },
+      { lesson: "About Me", category: "Productivity", url: "https://my-blue-ocean.github.io/about-me.guide/" },
+      { lesson: "Link Tree", category: "Productivity", url: "https://my-blue-ocean.github.io/linktree.guide/" },
+      { lesson: "LinkedIn", category: "Productivity", url: null },
+      { lesson: "X", category: "Productivity", url: null },
+      { lesson: "Pinterest", category: "Productivity", url: null },
+      { lesson: "Credit Repair", category: "Spreadsheet", url: null },
+      { lesson: "Buy or Lease a Car Sheet", category: "Spreadsheet", url: null },
+      { lesson: "Stock or Mortgage Sheet", category: "Spreadsheet", url: null },
+      { lesson: "Buy or Rent a House Sheet", category: "Spreadsheet", url: null },
+      { lesson: "Cash Flow Sheet", category: "Spreadsheet", url: "https://my-blue-ocean.github.io/cash-flow.guide/" },
+      { lesson: "Budget Sheet", category: "Spreadsheet", url: "https://my-blue-ocean.github.io/budget.guide/" },
+      { lesson: "HELOC Sheet", category: "Spreadsheet", url: "https://my-blue-ocean.github.io/heloc.guide/" },
+      { lesson: "Debt Payoff Sheet", category: "Spreadsheet", url: "https://my-blue-ocean.github.io/debt-payoff-options.guide/" },
+      { lesson: "Velocity Banking Sheet", category: "Spreadsheet", url: null },
+      { lesson: "Infinite Banking Concept Sheet", category: "Spreadsheet", url: null },
+      { lesson: "QuickBook", category: "Spreadsheet", url: null },
+      { lesson: "Debt Snowball Sheet", category: "Spreadsheet", url: null },
+      { lesson: "Debt Avalance Sheet", category: "Spreadsheet", url: null },
+      { lesson: "HTMLMD", category: "AI", url: "https://my-blue-ocean.github.io/html-markdown.guide/" },
+      { lesson: "Gemini", category: "AI", url: "https://my-blue-ocean.github.io/gemini.guide/" },
+      { lesson: "Claude", category: "AI", url: "https://my-blue-ocean.github.io/claude.guide/" },
+      { lesson: "ChatGPT", category: "AI", url: "https://my-blue-ocean.github.io/chatgpt.guide/" },
+      { lesson: "AI Prompt", category: "AI", url: "https://my-blue-ocean.github.io/prompt.guide/" },
+      { lesson: "AntiGravity", category: "AI", url: "https://my-blue-ocean.github.io/antigravity.guide/" },
+      { lesson: "GitHub", category: "AI", url: "https://my-blue-ocean.github.io/github.guide/" },
+      { lesson: "Github Pages", category: "AI", url: "https://my-blue-ocean.github.io/github.pages/" },
+      { lesson: "Manus", category: "AI", url: "https://my-blue-ocean.github.io/manus.guide/" },
+      { lesson: "Perplexity", category: "AI", url: "https://my-blue-ocean.github.io/perplexity.guide/" },
+      { lesson: "NotebookLM", category: "AI", url: "https://my-blue-ocean.github.io/notebooklm.guide/" },
+      { lesson: "AI Research", category: "AI", url: "https://my-blue-ocean.github.io/ai-research.guide/" },
+      { lesson: "Vibe Marketing", category: "AI", url: null },
+      { lesson: "Vibe Coding", category: "AI", url: null },
+      { lesson: "Image Creation", category: "AI", url: null },
+      { lesson: "Video Creation", category: "AI", url: null },
+      { lesson: "Email Hosting", category: "Programming", url: null },
+      { lesson: "Supabase", category: "Programming", url: null },
+      { lesson: "GUI Mac App", category: "Programming", url: null },
+      { lesson: "JS", category: "Programming", url: null },
+      { lesson: "Python", category: "Programming", url: null },
+      { lesson: "SaaS Web App", category: "Programming", url: null },
+      { lesson: "Web App", category: "Programming", url: null },
+      { lesson: "HTML", category: "Programming", url: null },
+      { lesson: "CSS", category: "Programming", url: null },
+      { lesson: "Stripe", category: "Programming", url: null },
+      { lesson: "AWS Cloud", category: "Programming", url: null },
+      { lesson: "Google Cloud", category: "Programming", url: null },
+      { lesson: "Azure Cloud", category: "Programming", url: null },
+      { lesson: "Vercel", category: "Programming", url: null },
+      { lesson: "Web Hosting", category: "Programming", url: null },
+      { lesson: "WordPress", category: "Programming", url: null },
+      { lesson: "Domain", category: "Programming", url: null },
+      { lesson: "Google AI Studio", category: "Programming", url: null },
+      { lesson: "VPS", category: "Networking", url: null },
+      { lesson: "IT Networking", category: "Networking", url: null },
+      { lesson: "IT Mac OS", category: "Networking", url: null },
+      { lesson: "IT Windows OS", category: "Networking", url: null },
+      { lesson: "IT Windows Server", category: "Networking", url: null },
+      { lesson: "RE", category: "$", url: null },
+      { lesson: "Stock", category: "$", url: null },
+      { lesson: "Car", category: "$", url: null },
+      { lesson: "GHL-Home-Service", category: "$", url: null },
+      { lesson: "Growbotik", category: "$", url: null },
+      { lesson: "Affiliate Marketing", category: "$", url: null },
+      { lesson: "HR Placement", category: "$", url: null },
+      { lesson: "Grant", category: "$", url: "https://my-blue-ocean.github.io/assistance-programs.guide/" },
+      { lesson: "StartUp", category: "$", url: null }
+    ];
 
-    let activeCategory = "All";
-    let searchQuery = "";
-    let sortKey = null;
-    let sortAsc = true;
+    const categoryClasses = {
+      "DFY Annual": "cat-dfy-annual",
+      "Bible Study": "cat-bible-study",
+      "Education": "cat-education",
+      "Productivity": "cat-productivity",
+      "Spreadsheet": "cat-spreadsheet",
+      "AI": "cat-ai",
+      "Programming": "cat-programming",
+      "Networking": "cat-networking",
+      "$": "cat-money"
+    };
 
-    const searchInput = document.getElementById("searchInput");
-    const countBadge = document.getElementById("countBadge");
-    const linkBadge = document.getElementById("linkBadge");
-    const categoryFilters = document.getElementById("categoryFilters");
-    const tableBody = document.getElementById("tableBody");
-    const emptyState = document.getElementById("emptyState");
+    const state = {
+      search: "",
+      category: "ALL",
+      linkFilter: "all",
+      sortKey: null,
+      sortDir: "asc"
+    };
 
-    const categories = ["All", ...new Set(rows.map((r) => r.category))];
-
-    function renderFilters() {
-      categoryFilters.innerHTML = "";
-      categories.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.addEventListener("click", () => {
-          activeCategory = cat;
-          renderFilters();
-          renderTable();
-        });
-        categoryFilters.appendChild(btn);
-      });
-    }
-
-    function updateSortIcons() {
-      document.getElementById("sort-lesson").textContent = "▲▼";
-      document.getElementById("sort-category").textContent = "▲▼";
-      if (sortKey) {
-        document.getElementById("sort-" + sortKey).textContent = sortAsc ? "▲" : "▼";
-      }
-    }
-
-    function renderTable() {
-      const q = searchQuery.trim().toLowerCase();
-      let filtered = rows.filter((item) => {
-        const matchesCat = activeCategory === "All" || item.category === activeCategory;
-        const matchesSearch =
-          !q ||
-          item.lesson.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q) ||
-          (item.url && item.url.toLowerCase().includes(q));
-        return matchesCat && matchesSearch;
-      });
-
-      if (sortKey) {
-        filtered = [...filtered].sort((a, b) => {
-          const cmp = a[sortKey].localeCompare(b[sortKey], undefined, { sensitivity: "base" });
-          return sortAsc ? cmp : -cmp;
-        });
-      }
-
-      const linkedVisible = filtered.filter((i) => Boolean(i.url)).length;
-      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
-      linkBadge.textContent = `${linkedVisible} linked`;
-
-      if (filtered.length === 0) {
-        tableBody.innerHTML = "";
-        emptyState.style.display = "block";
-        return;
-      }
-
-      emptyState.style.display = "none";
-      tableBody.innerHTML = filtered
-        .map((item) => {
-          const lessonHtml = item.url
-            ? `<a class="lesson-link" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.lesson)} <span class="ext-icon" aria-hidden="true">&#8599;</span></a>`
-            : escapeHtml(item.lesson);
-          return `
-          <tr>
-            <td class="lesson-cell">${lessonHtml}</td>
-            <td><span class="category-pill">${escapeHtml(item.category)}</span></td>
-          </tr>`;
-        })
-        .join("");
-    }
+    const els = {
+      total: document.getElementById("stat-total"),
+      categories: document.getElementById("stat-categories"),
+      linked: document.getElementById("stat-linked"),
+      unlinked: document.getElementById("stat-unlinked"),
+      search: document.getElementById("search-input"),
+      chips: document.getElementById("category-chips"),
+      tbody: document.getElementById("table-body"),
+      summary: document.getElementById("results-summary"),
+      reset: document.getElementById("reset-btn"),
+      segBtns: document.querySelectorAll(".seg-btn"),
+      sortHeaders: document.querySelectorAll("th.sortable")
+    };
 
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/'/g, "&#39;");
     }
 
-    function escapeAttr(str) {
-      return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    function initStats() {
+      const categoryCounts = getCategoryCounts();
+      const linkedCount = lessons.filter((item) => Boolean(item.url)).length;
+      els.total.textContent = lessons.length;
+      els.categories.textContent = categoryCounts.size;
+      els.linked.textContent = linkedCount;
+      els.unlinked.textContent = lessons.length - linkedCount;
     }
 
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
+    function getCategoryCounts() {
+      const map = new Map();
+      lessons.forEach((item) => {
+        map.set(item.category, (map.get(item.category) || 0) + 1);
+      });
+      return map;
+    }
+
+    function renderChips() {
+      const counts = getCategoryCounts();
+      const items = [
+        { key: "ALL", label: "All Categories", count: lessons.length },
+        ...Array.from(counts.entries()).map(([cat, count]) => ({
+          key: cat,
+          label: cat,
+          count
+        }))
+      ];
+
+      els.chips.innerHTML = items
+        .map(
+          (item) => `
+            <button
+              type="button"
+              class="chip ${state.category === item.key ? "active" : ""}"
+              data-category="${escapeHtml(item.key)}"
+            >
+              <span>${escapeHtml(item.label)}</span>
+              <span class="count">${item.count}</span>
+            </button>
+          `
+        )
+        .join("");
+    }
+
+    function getFilteredRows() {
+      const q = state.search.trim().toLowerCase();
+      let rows = lessons.filter((item) => {
+        const matchesSearch =
+          !q ||
+          item.lesson.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        const matchesCategory =
+          state.category === "ALL" || item.category === state.category;
+        const matchesLink =
+          state.linkFilter === "all" ||
+          (state.linkFilter === "linked" && Boolean(item.url)) ||
+          (state.linkFilter === "unlinked" && !item.url);
+        return matchesSearch && matchesCategory && matchesLink;
+      });
+
+      if (state.sortKey) {
+        const key = state.sortKey;
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        rows = [...rows].sort((a, b) => a[key].localeCompare(b[key]) * dir);
+      }
+
+      return rows;
+    }
+
+    function renderTable() {
+      const rows = getFilteredRows();
+
+      if (!rows.length) {
+        els.tbody.innerHTML = `
+          <tr>
+            <td colspan="2">
+              <div class="empty-state">
+                <strong>No matching lessons found</strong>
+                Try adjusting your search query or clearing your active filters.
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        els.tbody.innerHTML = rows
+          .map((item) => {
+            const catClass = categoryClasses[item.category] || "cat-productivity";
+            const lessonCell = item.url
+              ? `<a class="lesson-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                   <span>${escapeHtml(item.lesson)}</span>
+                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                     <path d="M7 17L17 7"></path>
+                     <path d="M7 7h10v10"></path>
+                   </svg>
+                 </a>`
+              : `<span class="lesson-plain">
+                   <span>${escapeHtml(item.lesson)}</span>
+                   <span class="no-link-tag">No link</span>
+                 </span>`;
+
+            return `
+              <tr>
+                <td class="col-lesson">${lessonCell}</td>
+                <td class="col-category">
+                  <span class="cat-badge ${catClass}">
+                    <span class="cat-dot"></span>
+                    ${escapeHtml(item.category)}
+                  </span>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      const linkedShown = rows.filter((r) => Boolean(r.url)).length;
+      els.summary.textContent = `Showing ${rows.length} of ${lessons.length} lessons (${linkedShown} with hyperlink)`;
+    }
+
+    function updateSortUI() {
+      els.sortHeaders.forEach((th) => {
+        const key = th.dataset.sort;
+        const indicator = th.querySelector(".sort-indicator");
+        if (state.sortKey === key) {
+          th.classList.add("sorted");
+          th.setAttribute("aria-sort", state.sortDir === "asc" ? "ascending" : "descending");
+          indicator.innerHTML = state.sortDir === "asc" ? "&#8593;" : "&#8595;";
+        } else {
+          th.classList.remove("sorted");
+          th.setAttribute("aria-sort", "none");
+          indicator.innerHTML = "&#8597;";
+        }
+      });
+    }
+
+    // Event bindings
+    els.search.addEventListener("input", (e) => {
+      state.search = e.target.value;
       renderTable();
     });
 
-    document.querySelectorAll("th[data-sort]").forEach((th) => {
-      th.addEventListener("click", () => {
-        const key = th.getAttribute("data-sort");
-        if (sortKey === key) {
-          sortAsc = !sortAsc;
-        } else {
-          sortKey = key;
-          sortAsc = true;
-        }
-        updateSortIcons();
+    els.chips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      renderChips();
+      renderTable();
+    });
+
+    els.segBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.linkFilter = btn.dataset.linkFilter;
+        els.segBtns.forEach((b) => b.classList.toggle("active", b === btn));
         renderTable();
       });
     });
 
-    renderFilters();
+    els.sortHeaders.forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          if (state.sortDir === "asc") {
+            state.sortDir = "desc";
+          } else {
+            state.sortKey = null;
+            state.sortDir = "asc";
+          }
+        } else {
+          state.sortKey = key;
+          state.sortDir = "asc";
+        }
+        updateSortUI();
+        renderTable();
+      });
+    });
+
+    els.reset.addEventListener("click", () => {
+      state.search = "";
+      state.category = "ALL";
+      state.linkFilter = "all";
+      state.sortKey = null;
+      state.sortDir = "asc";
+      els.search.value = "";
+      els.segBtns.forEach((b) => b.classList.toggle("active", b.dataset.linkFilter === "all"));
+      updateSortUI();
+      renderChips();
+      renderTable();
+    });
+
+    // Initial render
+    initStats();
+    renderChips();
     renderTable();
   </script>
 </body>
