@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lessons & Categories (F5:G109)</title>
+  <style>
+    :root {
+      --bg-start: #040b1a;
+      --bg-mid: #0a1b3d;
+      --bg-end: #102a5c;
+      --surface: rgba(15, 32, 68, 0.72);
+      --surface-hover: rgba(28, 56, 112, 0.65);
+      --border: rgba(125, 175, 255, 0.2);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --text: #e6f0ff;
+      --text-muted: #9ab3d9;
+      --badge-text: #bae6fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 2rem 1rem 3rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #e0f2fe, #7dd3fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      backdrop-filter: blur(12px);
+      margin-bottom: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(6, 15, 34, 0.75);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: #6e88b0;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .count-badge {
+      font-size: 0.85rem;
+      color: var(--badge-text);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      background: rgba(6, 15, 34, 0.55);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background: linear-gradient(90deg, rgba(14, 42, 92, 0.95), rgba(23, 62, 128, 0.95));
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 0.95rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #bae6fd;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    th:hover {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    th .sort-icon {
+      font-size: 0.75rem;
+      margin-left: 0.35rem;
+      opacity: 0.7;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(125, 175, 255, 0.1);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(8, 20, 46, 0.35);
+    }
+
+    tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    td {
+      padding: 0.8rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    td.lesson-cell {
+      font-weight: 500;
+      color: #f0f6ff;
+    }
+
+    .category-pill {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: var(--badge-text);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1.25rem 0.75rem 2rem;
+      }
+      th, td {
+        padding: 0.7rem 0.85rem;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lessons &amp; Categories</h1>
+      <p>Interactive directory from range <strong>F5:G109</strong></p>
+    </header>
+
+    <section class="controls">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search lessons or categories..."
+          aria-label="Search lessons or categories"
+        />
+        <span class="count-badge" id="countBadge">103 items</span>
+      </div>
+      <div class="filters" id="categoryFilters" aria-label="Filter by category"></div>
+    </section>
+
+    <main class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="lesson">Lesson <span class="sort-icon" id="sort-lesson">&#9650;&#9660;</span></th>
+            <th data-sort="category">Category <span class="sort-icon" id="sort-category">&#9650;&#9660;</span></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div id="emptyState" class="empty-state" style="display: none;">
+        No matching lessons found.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const rows = [
+  {
+    "lesson": "Zoom",
+    "category": "DFY Annual"
+  },
+  {
+    "lesson": "Website",
+    "category": "DFY Annual"
+  },
+  {
+    "lesson": "USB",
+    "category": "DFY Annual"
+  },
+  {
+    "lesson": "Bible Study Method",
+    "category": "Bible Study"
+  },
+  {
+    "lesson": "BibleGateway",
+    "category": "Bible Study"
+  },
+  {
+    "lesson": "Logos",
+    "category": "Bible Study"
+  },
+  {
+    "lesson": "BibleHub",
+    "category": "Bible Study"
+  },
+  {
+    "lesson": "BLB",
+    "category": "Bible Study"
+  },
+  {
+    "lesson": "AI Bible Study",
+    "category": "Bible Study"
+  },
+  {
+    "lesson": "GotQuestions",
+    "category": "Bible Study"
+  },
+  {
+    "lesson": "Free Education",
+    "category": "Education"
+  },
+  {
+    "lesson": "Free AI",
+    "category": "Education"
+  },
+  {
+    "lesson": "Algebra",
+    "category": "Education"
+  },
+  {
+    "lesson": "College Algebra",
+    "category": "Education"
+  },
+  {
+    "lesson": "Google Scholar",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Google Drive",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Gmail",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Google Classroom",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Google Maps",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Google Doc",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Google Sheet",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Google Calendar",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Google Site",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Bitly",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Generate PDF, DOCX, TXT, Markdown, HTML",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "LibreOffice",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "GHL",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "WhatsApp",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Telegram",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Upwork",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Craigslist",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "FB Marketplace",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Facebook",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Instagram",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "TikTok",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "FB Group",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "YouTube",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "About Me",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Link Tree",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "LinkedIn",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "X",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Pinterest",
+    "category": "Productivity"
+  },
+  {
+    "lesson": "Credit Repair",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Buy or Lease a Car Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Stock or Mortgage Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Buy or Rent a House Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Cash Flow Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Budget Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "HELOC Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Debt Payoff Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Velocity Banking Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Infinite Banking Concept Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "QuickBook",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Debt Snowball Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "Debt Avalance Sheet",
+    "category": "Spreadsheet"
+  },
+  {
+    "lesson": "HTMLMD",
+    "category": "AI"
+  },
+  {
+    "lesson": "Gemini",
+    "category": "AI"
+  },
+  {
+    "lesson": "Claude",
+    "category": "AI"
+  },
+  {
+    "lesson": "ChatGPT",
+    "category": "AI"
+  },
+  {
+    "lesson": "AI Prompt",
+    "category": "AI"
+  },
+  {
+    "lesson": "AntiGravity",
+    "category": "AI"
+  },
+  {
+    "lesson": "GitHub",
+    "category": "AI"
+  },
+  {
+    "lesson": "Github Pages",
+    "category": "AI"
+  },
+  {
+    "lesson": "Manus",
+    "category": "AI"
+  },
+  {
+    "lesson": "Perplexity",
+    "category": "AI"
+  },
+  {
+    "lesson": "NotebookLM",
+    "category": "AI"
+  },
+  {
+    "lesson": "AI Research",
+    "category": "AI"
+  },
+  {
+    "lesson": "Vibe Marketing",
+    "category": "AI"
+  },
+  {
+    "lesson": "Vibe Coding",
+    "category": "AI"
+  },
+  {
+    "lesson": "Image Creation",
+    "category": "AI"
+  },
+  {
+    "lesson": "Video Creation",
+    "category": "AI"
+  },
+  {
+    "lesson": "Email Hosting",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Supabase",
+    "category": "Programming"
+  },
+  {
+    "lesson": "GUI Mac App",
+    "category": "Programming"
+  },
+  {
+    "lesson": "JS",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Python",
+    "category": "Programming"
+  },
+  {
+    "lesson": "SaaS Web App",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Web App",
+    "category": "Programming"
+  },
+  {
+    "lesson": "HTML",
+    "category": "Programming"
+  },
+  {
+    "lesson": "CSS",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Stripe",
+    "category": "Programming"
+  },
+  {
+    "lesson": "AWS Cloud",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Google Cloud",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Azure Cloud",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Vercel",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Web Hosting",
+    "category": "Programming"
+  },
+  {
+    "lesson": "WordPress",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Domain",
+    "category": "Programming"
+  },
+  {
+    "lesson": "Google AI Studio",
+    "category": "Programming"
+  },
+  {
+    "lesson": "VPS",
+    "category": "Networking"
+  },
+  {
+    "lesson": "IT Networking",
+    "category": "Networking"
+  },
+  {
+    "lesson": "IT Mac OS",
+    "category": "Networking"
+  },
+  {
+    "lesson": "IT Windows OS",
+    "category": "Networking"
+  },
+  {
+    "lesson": "IT Windows Server",
+    "category": "Networking"
+  },
+  {
+    "lesson": "RE",
+    "category": "$"
+  },
+  {
+    "lesson": "Stock",
+    "category": "$"
+  },
+  {
+    "lesson": "Car",
+    "category": "$"
+  },
+  {
+    "lesson": "GHL-Home-Service",
+    "category": "$"
+  },
+  {
+    "lesson": "Growbotik",
+    "category": "$"
+  },
+  {
+    "lesson": "Affiliate Marketing",
+    "category": "$"
+  },
+  {
+    "lesson": "HR Placement",
+    "category": "$"
+  },
+  {
+    "lesson": "Grant",
+    "category": "$"
+  },
+  {
+    "lesson": "StartUp",
+    "category": "$"
+  }
+];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let sortKey = null;
+    let sortAsc = true;
+
+    const searchInput = document.getElementById("searchInput");
+    const countBadge = document.getElementById("countBadge");
+    const categoryFilters = document.getElementById("categoryFilters");
+    const tableBody = document.getElementById("tableBody");
+    const emptyState = document.getElementById("emptyState");
+
+    const categories = ["All", ...new Set(rows.map((r) => r.category))];
+
+    function renderFilters() {
+      categoryFilters.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderTable();
+        });
+        categoryFilters.appendChild(btn);
+      });
+    }
+
+    function updateSortIcons() {
+      document.getElementById("sort-lesson").textContent = "▲▼";
+      document.getElementById("sort-category").textContent = "▲▼";
+      if (sortKey) {
+        document.getElementById("sort-" + sortKey).textContent = sortAsc ? "▲" : "▼";
+      }
+    }
+
+    function renderTable() {
+      const q = searchQuery.trim().toLowerCase();
+      let filtered = rows.filter((item) => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        const matchesSearch =
+          !q ||
+          item.lesson.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortKey) {
+        filtered = [...filtered].sort((a, b) => {
+          const cmp = a[sortKey].localeCompare(b[sortKey], undefined, { sensitivity: "base" });
+          return sortAsc ? cmp : -cmp;
+        });
+      }
+
+      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+      tableBody.innerHTML = filtered
+        .map(
+          (item) => `
+          <tr>
+            <td class="lesson-cell">${escapeHtml(item.lesson)}</td>
+            <td><span class="category-pill">${escapeHtml(item.category)}</span></td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    document.querySelectorAll("th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.getAttribute("data-sort");
+        if (sortKey === key) {
+          sortAsc = !sortAsc;
+        } else {
+          sortKey = key;
+          sortAsc = true;
+        }
+        updateSortIcons();
+        renderTable();
+      });
+    });
+
+    renderFilters();
+    renderTable();
+  </script>
+</body>
+</html>
